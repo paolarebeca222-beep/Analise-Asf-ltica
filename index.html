@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PavimentAnalyst | Diagnóstico Matricial</title>
+    <link rel="stylesheet" href="style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Fira+Code:wght@500&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="container">
+        <header>
+            <div class="logo-area">
+                <h1>Paviment<span>Analyst</span></h1>
+                <span class="badge">v2.0 Matricial</span>
+            </div>
+            <p>Sistema de Classificação de Patologias Asfálticas via <br><strong>Produto Interno do Traço</strong></p>
+        </header>
+
+        <main>
+            <section class="upload-section">
+                <div id="drop-zone" class="drop-zone">
+                    <div class="icon-upload">📁</div>
+                    <span class="drop-zone__prompt">Arraste a foto do pavimento aqui</span>
+                    <span class="drop-zone__sub">ou clique para buscar no computador</span>
+                    <input type="file" name="myFile" id="file-input" class="drop-zone__input" accept="image/*">
+                </div>
+            </section>
+
+            <section id="analysis-area" class="analysis-area hidden">
+
+                <div class="comparison-grid">
+
+                    <div class="preview-box card">
+                        <h3>Matriz de Entrada (A)</h3>
+                        <div class="canvas-container">
+                            <canvas id="canvas-preview"></canvas>
+                        </div>
+                        <p class="meta-info">Discretização: 50x50px <br> Canal: Luminância</p>
+                    </div>
+
+                    <div class="results-box card">
+                        <h3>Cálculo de Similaridade <small>(Traço)</small></h3>
+
+                        <div id="results-list">
+                            <div class="result-item">
+                                <div class="label-row">
+                                    <span>Asfalto Novo</span>
+                                    <small>Ref. B1</small>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress" id="bar-novo" style="width: 0%; background-color: #00d2ff;">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="result-item">
+                                <div class="label-row">
+                                    <span>Desgaste</span>
+                                    <small>Ref. B2</small>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress" id="bar-desgastado"
+                                        style="width: 0%; background-color: #ffcc00;"></div>
+                                </div>
+                            </div>
+
+                            <div class="result-item">
+                                <div class="label-row">
+                                    <span>Fissuras</span>
+                                    <small>Ref. B3</small>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress" id="bar-fissuras"
+                                        style="width: 0%; background-color: #ff6600;"></div>
+                                </div>
+                            </div>
+
+                            <div class="result-item">
+                                <div class="label-row">
+                                    <span>Buracos</span>
+                                    <small>Ref. B4</small>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress" id="bar-buracos"
+                                        style="width: 0%; background-color: #ff0000;"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="final-verdict" class="verdict"></div>
+                    </div>
+                </div>
+
+                <div class="database-visualization card">
+                    <h4>Base Canônica de Comparação (Matrizes B)</h4>
+                    <div class="ref-icons">
+                        <div class="ref-item">
+                            <div class="mini-matrix uniform"></div>
+                            <span>Novo</span>
+                        </div>
+                        <div class="ref-item">
+                            <div class="mini-matrix noise"></div>
+                            <span>Desgaste</span>
+                        </div>
+                        <div class="ref-item">
+                            <div class="mini-matrix lines"></div>
+                            <span>Fissuras</span>
+                        </div>
+                        <div class="ref-item">
+                            <div class="mini-matrix blob"></div>
+                            <span>Buracos</span>
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+        </main>
+
+        <footer>
+            <p>Engenharia Civil & Álgebra Linear - Análise de Pavimentos</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
